@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You, Dorothy 💕</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+            overflow-y: auto;
+            overflow-x: hidden;
+            position: relative;
+            padding: 40px 20px;
+        }
+
+        @keyframes gradient {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* Floating background elements */
+        .bg-float {
+            position: fixed;
+            font-size: 100px;
+            opacity: 0.1;
+            animation: float 6s ease-in-out infinite;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .bg-float:nth-child(1) {
+            top: 10%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+
+        .bg-float:nth-child(2) {
+            top: 60%;
+            right: 5%;
+            animation-delay: 2s;
+        }
+
+        .bg-float:nth-child(3) {
+            bottom: 10%;
+            left: 15%;
+            animation-delay: 4s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-30px) rotate(10deg);
+            }
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 80px 60px;
+            border-radius: 30px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.2), 0 0 50px rgba(255, 107, 157, 0.3);
+            max-width: 600px;
+            animation: slideInDown 1s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            position: relative;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hearts-container {
+            font-size: 80px;
+            margin-bottom: 30px;
+            animation: heartBeat 1.2s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
+            filter: drop-shadow(0 5px 15px rgba(255, 107, 157, 0.4));
+        }
+
+        @keyframes heartBeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            25% {
+                transform: scale(1.2);
+            }
+            50% {
+                transform: scale(1);
+            }
+        }
+
+        h1 {
+            background: linear-gradient(135deg, #ff1493, #ff69b4, #ff6b9d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 48px;
+            margin-bottom: 15px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            animation: titleGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% {
+                text-shadow: 0 0 10px rgba(255, 107, 157, 0.3);
+                filter: drop-shadow(0 0 5px rgba(255, 107, 157, 0.2));
+            }
+            50% {
+                text-shadow: 0 0 20px rgba(255, 107, 157, 0.6);
+                filter: drop-shadow(0 0 15px rgba(255, 107, 157, 0.4));
+            }
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 10px;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        .image-container {
+            margin-bottom: 40px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(255, 107, 157, 0.3);
+            animation: imageSlide 1s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+            border-radius: 20px;
+        }
+
+        @keyframes imageSlide {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .message {
+            color: #444;
+            font-size: 18px;
+            margin-bottom: 50px;
+            line-height: 1.8;
+            font-weight: 400;
+            animation: fadeIn 1.2s ease-out 0.3s both;
+        }
+
+        .celebration .message {
+            animation: none;
+            opacity: 1;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .button-container {
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+            margin-top: 40px;
+            min-height: 70px;
+            position: relative;
+            animation: fadeIn 1.5s ease-out 0.6s both;
+            flex-wrap: nowrap;
+        }
+
+        button {
+            padding: 16px 45px;
+            font-size: 18px;
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-family: 'Poppins', sans-serif;
+            min-width: 140px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        #yesBtn {
+            background: linear-gradient(135deg, #ff1493, #ff69b4);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #yesBtn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.6s ease;
+            z-index: -1;
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.15) translateY(-5px);
+            box-shadow: 0 20px 50px rgba(255, 107, 157, 0.5);
+            letter-spacing: 3px;
+        }
+
+        #yesBtn:hover::before {
+            left: 100%;
+        }
+
+        #yesBtn:active {
+            transform: scale(0.95);
+        }
+
+        #noBtn {
+            background: linear-gradient(135deg, #ddd, #e8e8e8);
+            color: #666;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        #noBtn:hover {
+            transform: scale(1.08) translateX(15px);
+        }
+
+        .celebration {
+            display: block;
+            animation: celebrate 1s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            width: 100%;
+        }
+
+        @keyframes celebrate {
+            0% {
+                opacity: 0;
+                transform: scale(0.3) rotateZ(-180deg);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotateZ(0deg);
+            }
+        }
+
+        .celebration-text {
+            font-size: 100px;
+            margin: 20px 0;
+            animation: bounce 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55), float 3s ease-in-out 0.8s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-40px);
+            }
+        }
+
+        .confetti {
+            position: fixed;
+            width: 12px;
+            height: 12px;
+            background: #ff6b9d;
+            pointer-events: none;
+            animation: confettiFall 3s linear forwards;
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(255, 107, 157, 0.8);
+        }
+
+        @keyframes confettiFall {
+            0% {
+                opacity: 1;
+                transform: translateY(0) translateX(0) rotate(0deg) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(100vh) translateX(100px) rotate(720deg) scale(0);
+            }
+        }
+
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            border-radius: 50%;
+            box-shadow: 0 0 8px rgba(255, 107, 157, 0.6);
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 0.5;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.3);
+            }
+        }
+
+        .success-message {
+            font-size: 42px;
+            color: white;
+            text-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            animation: bounce 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-float">💕</div>
+    <div class="bg-float">💌</div>
+    <div class="bg-float">💝</div>
+
+    <!-- Audio element for celebration -->
+    <audio id="celebrationSound" preload="auto" volume="1">
+        <!-- Romantic Piano -->
+        <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+        <div class="hearts-container">💕✨💕</div>
+        <div class="image-container">
+            <img src="don.jpeg" alt="You">
+        </div>
+        <h1>You're Everything to Me</h1>
+        <p class="message">
+            Hey Dorothy,
+            <br><br>
+            I've been thinking about how to tell you this, and I realized there's no perfect way to say it.
+            <br><br>
+            <strong>You make me feel alive.</strong>
+            <br><br>
+            Every moment with you is electric. Your energy, your wild spirit, your infectious laugh—
+            they light up my entire world. You're not just fun to be with; you're the reason my days are worth living.
+            <br><br>
+            The way you see life, the way you dance through it without fear, the way you make the ordinary feel extraordinary...
+            I want all of it. I want you.
+            <br><br>
+            I know this might be bold, but I'm tired of playing it safe. 
+            <br><br>
+            <strong>I'm falling for you. Hard.</strong>
+            <br><br>
+            And I had to tell you. You deserve to know that there's someone out here who thinks you're incredible.
+            Someone who sees you—really sees you—and thinks you're the most amazing person.
+            <br><br>
+            So here's my heart on a page. No games, no pretense. Just the truth:
+            <br><br>
+            <span style="font-size: 28px; font-weight: 700; color: #ff1493;">I'm yours if you'll have me. 💕</span>
+        </p>
+        <div class="button-container">
+            <button id="yesBtn">I feel the same 💗</button>
+            <button id="noBtn">Let me think...</button>
+            <button id="yesBtn" style="display:none;">Lets give it a try!</button>
+        </div>
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const container = document.querySelector('.container');
+
+        let isYesOrder = true; // Track button order
+
+        // Swap button positions
+        function swapButtonPositions() {
+            if (isYesOrder) {
+                noBtn.style.order = '-1'; // Move No to the left
+            } else {
+                noBtn.style.order = '0'; // Reset No to right
+            }
+            isYesOrder = !isYesOrder;
+        }
+
+        // Enhanced No button escape with position swap
+        function moveNoButton() {
+            const randomShift = (Math.random() - 0.5) * 40;
+            noBtn.style.transform = `translateX(${randomShift}px) scale(1.08)`;
+            swapButtonPositions();
+        }
+
+        noBtn.addEventListener('mouseenter', moveNoButton);
+        noBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            moveNoButton();
+        });
+
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            moveNoButton();
+        });
+
+        // Create particles continuously
+        function createParticles() {
+            const colors = ['#ff1493', '#ff69b4', '#ff6b9d', '#ff1493', '#ff69b4'];
+            setInterval(() => {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.width = Math.random() * 8 + 4 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.left = Math.random() * window.innerWidth + 'px';
+                particle.style.top = Math.random() * window.innerHeight + 'px';
+                particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.animation = `pulse ${2 + Math.random() * 2}s ease-in-out infinite`;
+                document.body.appendChild(particle);
+                
+                setTimeout(() => particle.remove(), 5000);
+            }, 3000);
+        }
+
+        createParticles();
+
+        // Yes button celebration with enhanced effects
+        yesBtn.addEventListener('click', () => {
+            // Play celebration sound
+            const audio = document.getElementById('celebrationSound');
+            audio.play().catch(err => console.log('Audio play failed:', err));
+            
+            container.innerHTML = `
+                <div class="celebration">
+                    <div class="celebration-text">🎉✨🎉</div>
+                    <h1 style="background: linear-gradient(135deg, #ff1493, #ff69b4, #ff6b9d); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">YOU SAID YES!!!</h1>
+                    <p class="message">
+                        Dorothy, I can't believe this is real. You just made me the happiest person alive! 💕
+                        <br><br>
+                        I promise you this: I'm going to cherish you every single day. I'm going to make you smile,
+                        support your wildest dreams, and love you fiercely.
+                        <br><br>
+                        You're my ride or die. My forever person. The one I never knew I needed until I found you.
+                        <br><br>
+                        This is just the beginning of our story. And honestly? I can't wait to live it with you.
+                        <br><br>
+                        <span style="font-size: 24px; font-weight: 700;">I love you so much already. 💑❤️</span>
+                        <br><br>
+                        <span style="font-size: 16px; color: #ff1493; font-style: italic;">— Your person 💝</span>
+                    </p>
+                </div>
+            `;
+            
+            // Massive confetti explosion
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * window.innerWidth + 'px';
+                    confetti.style.top = '-10px';
+                    confetti.style.width = Math.random() * 15 + 8 + 'px';
+                    confetti.style.height = confetti.style.width;
+                    confetti.style.background = ['#ff1493', '#ff69b4', '#ff6b9d', '#ff1493', '#ffd700', '#ff69b4'][Math.floor(Math.random() * 6)];
+                    confetti.style.setProperty('--tx', (Math.random() - 0.5) * 200 + 'px');
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 3500);
+                }, i * 20);
+            }
+
+            // Success particles
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const particle = document.createElement('div');
+                    particle.className = 'particle';
+                    particle.style.width = Math.random() * 20 + 10 + 'px';
+                    particle.style.height = particle.style.width;
+                    particle.style.left = window.innerWidth / 2 + 'px';
+                    particle.style.top = window.innerHeight / 2 + 'px';
+                    particle.style.background = ['#ff1493', '#ff69b4', '#ffd700'][Math.floor(Math.random() * 3)];
+                    particle.style.animation = `pulse 1s ease-out forwards`;
+                    document.body.appendChild(particle);
+                    
+                    setTimeout(() => particle.remove(), 1500);
+                }, i * 50);
+            }
+        });
+    </script>
+</body>
+</html>
